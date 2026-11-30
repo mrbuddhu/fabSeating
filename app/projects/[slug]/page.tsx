@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getProjectBySlug, getCaseStudyBySlug } from '@/lib/sanity/queries'
+import { getProjectBySlug, getCaseStudyBySlug, getSiteSettings } from '@/lib/sanity/queries'
 import { SanityCaseStudyView } from '@/components/SanityCaseStudyView'
 import { generateSEOMetadata } from '@/components/SEOHead'
 
@@ -48,6 +48,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       videoUrl: project.videoUrl,
     }}
     backHref="/projects"
-    backLabel="Back to Gallery"
+    backLabel={(await getSiteSettings()).labels.galleryBack}
   />
 }

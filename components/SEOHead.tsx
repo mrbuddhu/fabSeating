@@ -8,6 +8,8 @@ interface SEOHeadProps {
   title?: string
   description?: string
   image?: SanityImage
+  // A plain picture address (site path or full URL), used when no Sanity image is set.
+  imageSrc?: string
   path?: string
   noIndex?: boolean
   // Articles get og:type "article" and their dates, so shares and Google read them as posts.
@@ -19,6 +21,7 @@ export function generateSEOMetadata({
   title,
   description,
   image,
+  imageSrc,
   path = '',
   noIndex = false,
   article,
@@ -29,7 +32,8 @@ export function generateSEOMetadata({
   const metaDescription = seo?.description || description || 'Premium furniture crafted with excellence and attention to detail.'
   // An image field that was opened but never filled has no asset, so fall through to the next one.
   const metaImage = seo?.image?.asset ? seo.image : image?.asset ? image : undefined
-  const imageUrl = (metaImage && urlFor(metaImage)?.width(1200).height(630).url()) || `${SITE_URL}/logo.png`
+  const fallbackSrc = imageSrc ? (imageSrc.startsWith('http') ? imageSrc : `${SITE_URL}${imageSrc.startsWith('/') ? '' : '/'}${imageSrc}`) : undefined
+  const imageUrl = (metaImage && urlFor(metaImage)?.width(1200).height(630).url()) || fallbackSrc || `${SITE_URL}/logo.png`
   const images = [{ url: imageUrl, width: 1200, height: 630, alt: metaTitle }]
   const shared = { title: metaTitle, description: metaDescription, url: fullUrl, siteName: 'Fab Seating', images, locale: 'en_IN' }
 

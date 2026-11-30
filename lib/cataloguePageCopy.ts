@@ -14,6 +14,10 @@ export type CataloguePageCopy = {
   visitBody: string
   directionsLabel: string
   contactLabel: string
+  viewLabel: string
+  downloadLabel: string
+  comingSoonLabel: string
+  emptyText: string
   enquireHref: string
   mapsUrl: string
 }
@@ -32,6 +36,10 @@ export const defaultCatalogueCopy: CataloguePageCopy = {
   visitBody: 'Explore furniture and furnishings in person at Fab Seating. Visit our showroom to discover available options and speak with our team about your requirements.',
   directionsLabel: 'Get Directions',
   contactLabel: 'Contact Us',
+  viewLabel: 'View Catalogue',
+  downloadLabel: 'Download Catalogue',
+  comingSoonLabel: 'Catalogue coming soon',
+  emptyText: 'Catalogues will appear here once they are published.',
   enquireHref: waLink("Hi Fab Seating, I've been exploring your catalogues and would like to know more about your furniture and furnishing options."),
   mapsUrl: CONTACT.mapsUrl,
 }

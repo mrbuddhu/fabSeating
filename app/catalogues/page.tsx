@@ -39,6 +39,10 @@ export default async function CataloguesPage() {
     visitBody: filled(source.visitBody, defaultCatalogueCopy.visitBody),
     directionsLabel: filled(source.directionsLabel, defaultCatalogueCopy.directionsLabel),
     contactLabel: filled(source.contactLabel, defaultCatalogueCopy.contactLabel),
+    viewLabel: filled(source.viewLabel, defaultCatalogueCopy.viewLabel),
+    downloadLabel: filled(source.downloadLabel, defaultCatalogueCopy.downloadLabel),
+    comingSoonLabel: filled(source.comingSoonLabel, defaultCatalogueCopy.comingSoonLabel),
+    emptyText: filled(source.emptyText, defaultCatalogueCopy.emptyText),
     enquireHref: waLink("Hi Fab Seating, I've been exploring your catalogues and would like to know more about your furniture and furnishing options.", settings.contact.whatsapp),
     mapsUrl: settings.contact.mapsUrl,
   }

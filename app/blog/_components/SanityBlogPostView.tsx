@@ -31,8 +31,63 @@ const portableTextComponents: Partial<PortableTextReactComponents> = {
       if (!src) return null
       return <img src={src} alt={value?.alt ?? ''} className="w-full h-auto rounded-2xl my-6" />
     },
+    callout: ({ value }: any) =>
+      value?.text ? (
+        <div className="not-prose bg-primary-100/80 border-l-4 border-primary-500 pl-5 pr-4 py-4 my-5 rounded-r text-primary-800 italic text-[0.95rem] leading-relaxed">
+          {value.text}
+        </div>
+      ) : null,
+    journalTable: ({ value }: any) => {
+      const rows: string[][] = (value?.rows || []).map((row: any) => row?.cells || []).filter((cells: string[]) => cells.length)
+      if (!rows.length) return null
+      const [head, ...body] = rows
+      return (
+        <div className="not-prose my-6 max-w-full overflow-x-auto" role="region" tabIndex={0} aria-label="Scrollable table">
+          <table className="w-full min-w-[520px] border-collapse text-sm text-primary-800">
+            <thead>
+              <tr>
+                {head.map((cell, i) => (
+                  <th key={i} className="bg-primary-950 px-3.5 py-2.5 text-left font-medium text-white">{cell}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {body.map((cells, r) => (
+                <tr key={r} className="even:bg-primary-50/60">
+                  {cells.map((cell, i) => (
+                    <td key={i} className="border-b border-primary-200 px-3.5 py-2.5 text-left">{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    },
   },
 }
+
+// The summary box is dark, so its paragraphs and lists use light text.
+const summaryComponents: Partial<PortableTextReactComponents> = {
+  block: {
+    normal: ({ children }: any) => <p className="mb-3 last:mb-0 text-base md:text-[1.05rem] leading-relaxed">{children}</p>,
+  },
+  list: {
+    bullet: ({ children }: any) => (
+      <ul className="my-4 grid grid-cols-1 gap-2 p-0 text-sm text-white/90 list-none sm:grid-cols-2">{children}</ul>
+    ),
+  },
+  listItem: ({ children }: any) => (
+    <li className="flex items-start gap-2 text-sm leading-snug">
+      <span className="mt-[0.45em] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-400" />
+      <span>{children}</span>
+    </li>
+  ),
+}
+
+const DEFAULT_AUTHOR_TITLE = 'Fab Seating — Design & Craftsmanship Team'
+const DEFAULT_AUTHOR_BIO =
+  'Founded in 2001, Fab Seating has spent over two decades designing and crafting custom furniture for residential and commercial spaces across South India.'
 
 export function SanityBlogPostView({ post }: { post: BlogPost }) {
   const heroImageUrl = post.featuredImage
@@ -174,7 +229,7 @@ export function SanityBlogPostView({ post }: { post: BlogPost }) {
               )}
               {post.summaryBody && post.summaryBody.length > 0 && (
                 <div className="text-white/85 text-[0.97rem] mb-4 [&>p]:mb-3">
-                  <PortableText value={post.summaryBody} components={portableTextComponents} />
+                  <PortableText value={post.summaryBody} components={summaryComponents} />
                 </div>
               )}
               {post.summaryBullets && post.summaryBullets.length > 0 && (
@@ -197,11 +252,10 @@ export function SanityBlogPostView({ post }: { post: BlogPost }) {
             </div>
             <div>
               <h3 className="text-sm font-medium text-primary-950 mb-1">
-                Fab Seating — Design &amp; Craftsmanship Team
+                {post.authorTitle?.trim() || DEFAULT_AUTHOR_TITLE}
               </h3>
               <p className="text-sm text-primary-700 leading-relaxed">
-                Founded in 2001, Fab Seating has spent over two decades designing and crafting
-                custom furniture for residential and commercial spaces across South India.
+                {post.authorBio?.trim() || DEFAULT_AUTHOR_BIO}
               </p>
             </div>
           </aside>
@@ -209,7 +263,7 @@ export function SanityBlogPostView({ post }: { post: BlogPost }) {
           {/* CTA */}
           <section className="text-center bg-primary-100/50 border border-primary-200 rounded-3xl p-8 md:p-12 max-w-4xl mx-auto">
             <p className="text-xs font-semibold tracking-widest uppercase text-primary-600 mb-3">
-              Fab Seating · Journal
+              {post.ctaEyebrow?.trim() || 'Fab Seating · Journal'}
             </p>
             {post.ctaHeading && (
               <h2 className="font-serif text-2xl md:text-3xl text-primary-950 mb-3">
@@ -223,10 +277,10 @@ export function SanityBlogPostView({ post }: { post: BlogPost }) {
             )}
             <div className="flex justify-center">
               <Link
-                href="/contact"
+                href={post.ctaButtonLink?.trim() || '/contact'}
                 className="inline-block px-6 py-3.5 text-sm font-medium uppercase tracking-wide border border-primary-800 text-primary-800 rounded hover:bg-primary-800 hover:text-white transition-colors"
               >
-                Schedule a Consultation
+                {post.ctaButtonLabel?.trim() || 'Schedule a Consultation'}
               </Link>
             </div>
           </section>

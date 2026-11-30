@@ -78,7 +78,7 @@ export function CataloguesView({ catalogues, copy = defaultCatalogueCopy }: { ca
                             onClick={() => trackEvent('view_catalogue', { catalogue_name: item.title })}
                             className="inline-flex items-center rounded-full bg-primary-950 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-800"
                           >
-                            View Catalogue
+                            {copy.viewLabel}
                           </a>
                           <a
                             href={downloadHref(item.fileUrl, item.downloadName)}
@@ -86,11 +86,11 @@ export function CataloguesView({ catalogues, copy = defaultCatalogueCopy }: { ca
                             onClick={() => trackEvent('download_catalogue', { catalogue_name: item.title })}
                             className="inline-flex items-center rounded-full border border-primary-200 px-4 py-2.5 text-xs font-semibold text-primary-900 transition hover:bg-primary-50"
                           >
-                            Download Catalogue
+                            {copy.downloadLabel}
                           </a>
                         </>
                       ) : (
-                        <span className="text-xs font-semibold text-primary-600">Catalogue coming soon</span>
+                        <span className="text-xs font-semibold text-primary-600">{copy.comingSoonLabel}</span>
                       )}
                     </div>
                   </div>
@@ -98,7 +98,7 @@ export function CataloguesView({ catalogues, copy = defaultCatalogueCopy }: { ca
               ))}
             </div>
           ) : (
-            <p className="text-center text-sm text-gray-600">Catalogues will appear here once they are published.</p>
+            <p className="text-center text-sm text-gray-600">{copy.emptyText}</p>
           )}
         </div>
       </section>
