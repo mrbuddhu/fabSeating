@@ -25,12 +25,15 @@ export const revalidate = 300
 export async function generateMetadata(): Promise<Metadata> {
   const home = await getHomePageContent()
   if (!home?.seo?.title && !home?.seo?.description && !home?.seo?.image) return {}
-  return generateSEOMetadata({
+  const metadata = generateSEOMetadata({
     seo: home.seo,
     title: 'Fab Seating | Premium Furniture & Furnishings',
     description: 'Fab Seating designs, manufactures, and curates premium furniture and furnishings for homes, offices, and hospitality spaces in Chennai since 2001.',
     path: '/',
   })
+  // The " | Fab Seating" ending is added to every other page by the layout, but not to the home page itself.
+  const title = String(metadata.title || '')
+  return { ...metadata, title: { absolute: /fab seating/i.test(title) ? title : `${title} | Fab Seating` } }
 }
 
 const defaultReels = [
