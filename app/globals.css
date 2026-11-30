@@ -248,3 +248,17 @@
   }
 }
 /* Force Rebuild */
+/* Homepage hero: a very slow drift on the photo and a scroll hint. Off for "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-drift { animation: hero-drift 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+  .hero-scroll-line { animation: hero-scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+}
+@keyframes hero-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+@keyframes hero-scroll-line { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+/* Floating WhatsApp and Call: once the visitor scrolls, they shrink to small round icons. */
+@media (min-width: 640px) {
+  .sticky-compact > a { width: 3rem; height: 3rem; padding: 0; gap: 0; }
+  .sticky-compact > a > span:last-child { display: none; }
+  .sticky-compact > a > span:first-child { background: transparent; box-shadow: none; --tw-ring-shadow: 0 0 #0000; }
+}

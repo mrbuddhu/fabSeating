@@ -27,20 +27,20 @@ export function Footer({ logoUrl, contact, labels = LABELS, siteName = 'Fab Seat
   return (
     <footer className="grainy-gradient text-primary-100 mt-4 mx-4 md:mx-6 lg:mx-8 mb-[8px] rounded-3xl overflow-hidden shadow-[0_18px_50px_rgba(0,0,0,0.18)] relative">
       <Container>
-        <div className="py-16 md:py-20 grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div className="md:col-span-1">
-            <div className="mb-4">
-              <Image src={logoUrl || '/logo.png'} alt="Fab Seating logo" width={440} height={128} className="h-28 w-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
+        <div className="py-10 md:py-12 grid grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-x-6 gap-y-8 md:gap-10">
+          <div className="col-span-2 md:col-span-1">
+            <div className="mb-3">
+              <Image src={logoUrl || '/logo.png'} alt="Fab Seating logo" width={440} height={128} className="h-16 md:h-20 w-auto drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]" />
             </div>
-            <p className="text-primary-200 text-base leading-relaxed mb-4">
+            <p className="text-primary-200 text-sm leading-relaxed mb-4 max-w-xs">
               {contact.footerBlurb}
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <a
                 href={contact.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-900/60 text-primary-50 shadow-[0_10px_25px_rgba(15,23,42,0.6)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.75)] hover:-translate-y-0.5 hover:bg-primary-50 hover:text-primary-900 transition-all duration-300 backdrop-blur-sm"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary-900/60 text-primary-50 shadow-[0_10px_25px_rgba(15,23,42,0.6)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.75)] hover:-translate-y-0.5 hover:bg-primary-50 hover:text-primary-900 transition-all duration-300 backdrop-blur-sm"
               >
                 <svg
                   aria-hidden="true"
@@ -61,7 +61,7 @@ export function Footer({ logoUrl, contact, labels = LABELS, siteName = 'Fab Seat
                 href={contact.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-900/60 text-primary-50 shadow-[0_10px_25px_rgba(15,23,42,0.6)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.75)] hover:-translate-y-0.5 hover:bg-primary-50 hover:text-primary-900 transition-all duration-300 backdrop-blur-sm"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary-900/60 text-primary-50 shadow-[0_10px_25px_rgba(15,23,42,0.6)] hover:shadow-[0_16px_40px_rgba(15,23,42,0.75)] hover:-translate-y-0.5 hover:bg-primary-50 hover:text-primary-900 transition-all duration-300 backdrop-blur-sm"
               >
                 <svg
                   aria-hidden="true"
@@ -82,13 +82,13 @@ export function Footer({ logoUrl, contact, labels = LABELS, siteName = 'Fab Seat
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-base uppercase tracking-[0.12em] text-primary-50">{labels.footerCompany}</h4>
-            <ul className="space-y-3">
+            <h4 className="font-semibold mb-3 text-xs uppercase tracking-[0.14em] text-primary-50">{labels.footerCompany}</h4>
+            <ul className="space-y-2">
               {footerLinks.company.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-primary-200 hover:text-primary-50 text-base transition-colors"
+                    className="text-primary-200 hover:text-primary-50 text-sm transition-colors break-words"
                   >
                     {link.label}
                   </Link>
@@ -98,13 +98,13 @@ export function Footer({ logoUrl, contact, labels = LABELS, siteName = 'Fab Seat
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-base uppercase tracking-[0.12em] text-primary-50">{labels.footerProducts}</h4>
-            <ul className="space-y-3">
+            <h4 className="font-semibold mb-3 text-xs uppercase tracking-[0.14em] text-primary-50">{labels.footerProducts}</h4>
+            <ul className="space-y-2">
               {footerLinks.products.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-primary-200 hover:text-primary-50 text-base transition-colors"
+                    className="text-primary-200 hover:text-primary-50 text-sm transition-colors break-words"
                   >
                     {link.label}
                   </Link>
@@ -113,14 +113,14 @@ export function Footer({ logoUrl, contact, labels = LABELS, siteName = 'Fab Seat
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4 text-base uppercase tracking-[0.12em] text-primary-50">{labels.footerSupport}</h4>
-            <ul className="space-y-3">
+          <div className="col-span-2 md:col-span-1">
+            <h4 className="font-semibold mb-3 text-xs uppercase tracking-[0.14em] text-primary-50">{labels.footerSupport}</h4>
+            <ul className="space-y-2">
               {footerLinks.support.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-primary-200 hover:text-primary-50 text-base transition-colors"
+                    className="text-primary-200 hover:text-primary-50 text-sm transition-colors break-words"
                   >
                     {link.label}
                   </Link>
@@ -130,8 +130,8 @@ export function Footer({ logoUrl, contact, labels = LABELS, siteName = 'Fab Seat
           </div>
         </div>
 
-        <div className="border-t border-primary-800 py-8 text-center text-sm text-primary-400">
-          <p>&copy; {currentYear} {siteName}. All rights reserved.</p>
+        <div className="border-t border-primary-800 py-4 text-center text-xs text-primary-400">
+          <p className="text-xs md:text-xs leading-normal">&copy; {currentYear} {siteName}. All rights reserved.</p>
         </div>
       </Container>
     </footer>
