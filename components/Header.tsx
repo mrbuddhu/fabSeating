@@ -27,14 +27,21 @@ export function Header({ logoUrl, exploreLinks = fallbackExploreLinks, announcem
   ]
   const contact = useSiteContact()
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isTucked, setIsTucked] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [showAnnouncement, setShowAnnouncement] = useState(true)
   const pathname = usePathname()
   const announcementMessage = announcement?.trim() || 'Serving residential & commercial spaces across Chennai & Pan India since 2001.'
 
   useEffect(() => {
+    let lastY = window.scrollY
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
+      const y = window.scrollY
+      setIsScrolled(y > 20)
+      // Step aside while reading down the page, come back as soon as the visitor scrolls up.
+      if (y > 480 && y > lastY + 6) setIsTucked(true)
+      else if (y < lastY - 6 || y <= 480) setIsTucked(false)
+      lastY = y
     }
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -65,8 +72,9 @@ export function Header({ logoUrl, exploreLinks = fallbackExploreLinks, announcem
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'bg-transparent',
+        isTucked && !isMobileMenuOpen && '-translate-y-[calc(100%+0.5rem)]'
       )}
     >
       {showAnnouncement && (

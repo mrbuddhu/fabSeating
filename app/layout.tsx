@@ -14,10 +14,12 @@ import { CONTACT, filled } from '@/lib/siteContent'
 import { urlFor } from '@/lib/sanity/client'
 import { generateSEOMetadata } from '@/components/SEOHead'
 import { SiteContactProvider } from '@/components/SiteContactProvider'
+import { MotionProvider } from '@/components/MotionProvider'
+import { ScrollProgress } from '@/components/ScrollProgress'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  display: 'optional', // Better for luxury - prevents FOUT
+  display: 'swap',
   variable: '--font-playfair',
   weight: ['400', '500', '600', '700', '800', '900'],
   preload: true,
@@ -26,7 +28,7 @@ const playfair = Playfair_Display({
 
 const montserrat = Montserrat({
   subsets: ['latin'],
-  display: 'optional', // Better for luxury - prevents FOUT
+  display: 'swap',
   variable: '--font-montserrat',
   weight: ['300', '400', '500', '600', '700', '800', '900'],
   preload: true,
@@ -132,11 +134,14 @@ export default async function RootLayout({
           }}
         />
         <SiteContactProvider value={contact} labels={settings.labels}>
+        <MotionProvider>
+        <ScrollProgress />
         <Header logoUrl={logoUrl} exploreLinks={exploreLinks} announcement={settings.announcement} labels={settings.labels} />
         <main id="main-content">{children}</main>
         <ExperienceStrip imageSrc={experienceSrc} imageAlt={experienceImage?.alt} titles={experienceTitles} />
         <StickyBookCTA />
         <Footer logoUrl={logoUrl} contact={contact} labels={settings.labels} siteName={settings.siteName} />
+        </MotionProvider>
         </SiteContactProvider>
         <Analytics />
       </body>

@@ -13,12 +13,12 @@ interface AnimatedCardProps {
 export function AnimatedCard({ children, index = 0, className = '', delay = 0 }: AnimatedCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 60, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-100px' }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px 10% 0px' }}
       transition={{
-        duration: 0.6,
-        delay: delay + index * 0.1,
+        duration: 0.8,
+        delay: delay + index * 0.08,
         ease: [0.22, 1, 0.36, 1], // Custom easing for smooth animation
       }}
       className={className}
