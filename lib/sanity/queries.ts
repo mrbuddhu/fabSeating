@@ -646,6 +646,8 @@ export type CategoryLandingDoc = {
     title?: string
     description?: string
     address?: string
+    directionsLabel?: string
+    whatsappLabel?: string
     image?: { url?: string; alt?: string }
   }
   closing?: { title?: string; description?: string; whatsappLabel?: string; exploreLabel?: string }

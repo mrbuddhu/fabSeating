@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/siteUrl'
 import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Montserrat } from 'next/font/google'
 import './globals.css'
@@ -43,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...seo,
     title: { default: title, template: '%s | Fab Seating' },
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://fabseating.com'),
+    metadataBase: new URL(SITE_URL),
   manifest: '/manifest.json',
   icons: {
     icon: [
@@ -118,15 +119,16 @@ export default async function RootLayout({
               '@type': 'FurnitureStore',
               name: 'Fab Seating',
               description: filled(settings.seoDescription, defaultDescription),
-              url: process.env.NEXT_PUBLIC_SITE_URL || 'https://fabseating.com',
+              url: SITE_URL,
               telephone: contact.phoneTel,
               email: contact.email,
-              image: (process.env.NEXT_PUBLIC_SITE_URL || 'https://fabseating.com') + '/logo.png',
-              address: { '@type': 'PostalAddress', streetAddress: contact.addressLine, addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+              image: SITE_URL + '/logo.png',
+              address: { '@type': 'PostalAddress', streetAddress: contact.addressLine, addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', postalCode: '600010', addressCountry: 'IN' },
+              hasMap: contact.mapsUrl,
               areaServed: 'India',
               foundingDate: '2001',
-              sameAs: [contact.instagram, contact.youtube],
-            }),
+              sameAs: [contact.instagram, contact.youtube].filter(Boolean),
+            }).replace(/</g, '\\u003c'),
           }}
         />
         <SiteContactProvider value={contact} labels={settings.labels}>

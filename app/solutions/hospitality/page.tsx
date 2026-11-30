@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { PageHero } from '@/components/PageHero'
 import { Section } from '@/components/Section'
-import { generateSEOMetadata } from '@/components/SEOHead'
+import { metadataForPath } from '@/lib/pageMetadata'
 import Link from 'next/link'
 import Image from 'next/image'
 import { getSolutionPage } from '@/lib/sanity/queries'
@@ -11,27 +11,13 @@ export const revalidate = 60
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getSolutionPage('hospitality')
-  const defaultTitle = 'Hospitality Furniture and Furnishings'
-  const defaultDescription = 'Durable and stylish furniture and furnishings solutions for hospitality spaces'
-  
-  if (!page) {
-    return generateSEOMetadata({
-      title: defaultTitle,
-      description: defaultDescription,
-      path: '/solutions/hospitality',
-    })
-  }
-  return page.seo ? generateSEOMetadata({
-    seo: page.seo,
-    title: defaultTitle,
-    description: defaultDescription,
-    image: page.heroImage,
-    path: '/solutions/hospitality',
-  }) : generateSEOMetadata({
-    title: defaultTitle,
-    description: defaultDescription,
-    path: '/solutions/hospitality',
-  })
+  return metadataForPath(
+    '/solutions/hospitality',
+    'Hospitality Furniture and Furnishings',
+    'Durable and stylish furniture and furnishings solutions for hospitality spaces',
+    page?.seo,
+    page?.heroImage,
+  )
 }
 
 const furnitureIcons: Record<string, string> = {}
