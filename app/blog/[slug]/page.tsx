@@ -1,24 +1,20 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { generateSEOMetadata } from '@/components/SEOHead'
-import { BlogPostRenderer } from '@/app/blog/_components/BlogPostRenderer'
 import { SanityBlogPostView } from '@/app/blog/_components/SanityBlogPostView'
-import { BLOG_POSTS, getBlogPostBySlug as getStaticBlogPostBySlug } from '@/lib/blog/posts'
 import { getBlogPosts, getBlogPostBySlug as getSanityBlogPostBySlug } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/client'
 import { SITE_URL } from '@/lib/siteUrl'
 import type { BlogPost } from '@/types'
 
 export async function generateStaticParams() {
-  const staticSlugs = BLOG_POSTS.map((p) => ({ slug: p.slug }))
-  let sanitySlugs: { slug: string }[] = []
   try {
     const sanityPosts = await getBlogPosts()
-    sanitySlugs = sanityPosts.map((p) => ({ slug: p.slug.current }))
+    return sanityPosts.map((p) => ({ slug: p.slug.current }))
   } catch {
     // Sanity not configured or fetch failed
+    return []
   }
-  return [...staticSlugs, ...sanitySlugs]
 }
 
 export async function generateMetadata({
@@ -37,14 +33,6 @@ export async function generateMetadata({
       path: `/blog/${sanityPost.slug.current}`,
       article: { publishedTime: sanityPost.publishedAt, modifiedTime: sanityPost._updatedAt },
     })
-  const staticPost = getStaticBlogPostBySlug(slug)
-  if (staticPost)
-    return generateSEOMetadata({
-      title: staticPost.title,
-      description: staticPost.description,
-      path: `/blog/${staticPost.slug}`,
-      article: {},
-    })
   return {}
 }
 
@@ -62,8 +50,6 @@ export default async function BlogPostPage({
         <SanityBlogPostView post={sanityPost} />
       </>
     )
-  const staticPost = getStaticBlogPostBySlug(slug)
-  if (staticPost) return <BlogPostRenderer slug={slug} />
   notFound()
 }
 

@@ -80,10 +80,6 @@ export const structure: StructureResolver = (S) =>
         .id('blog')
         .child(S.documentTypeList('blogPost').title('Blog')),
       S.listItem()
-        .title('Article photos')
-        .id('article-photos')
-        .child(S.documentTypeList('articleMedia').title('Photos on journal articles')),
-      S.listItem()
         .title('Authors')
         .id('authors')
         .child(S.documentTypeList('author').title('Authors')),

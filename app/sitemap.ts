@@ -1,7 +1,6 @@
 import { SITE_URL } from '@/lib/siteUrl'
 import { MetadataRoute } from 'next'
 import { getCaseStudies, getProjects, getBlogPosts, getSiteSettings } from '@/lib/sanity/queries'
-import { BLOG_POSTS } from '@/lib/blog/posts'
 import { getSiteSections } from '@/lib/siteSections'
 
 type Entry = { path: string; lastModified?: string; noIndex?: boolean }
@@ -19,7 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const hiddenPaths = new Set(
     settings.pageSeo.filter((item) => item.noIndex && item.path).map((item) => item.path!.trim().replace(/\/+$/, '')),
   )
-  const sanityPostSlugs = new Set(posts.map((post) => post.slug.current))
 
   const entries: Entry[] = [
     { path: '' },
@@ -27,7 +25,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...projects.map((p) => ({ path: `/projects/${p.slug.current}`, lastModified: p._updatedAt, noIndex: p.seo?.noIndex })),
     { path: '/blog' },
     ...posts.map((p) => ({ path: `/blog/${p.slug.current}`, lastModified: p._updatedAt, noIndex: p.seo?.noIndex })),
-    ...BLOG_POSTS.filter((p) => !sanityPostSlugs.has(p.slug)).map((p) => ({ path: `/blog/${p.slug}` })),
     { path: '/case-studies' },
     ...studies.map((s) => ({ path: `/case-studies/${s.slug.current}`, lastModified: s._updatedAt, noIndex: s.seo?.noIndex })),
     { path: '/contact' },

@@ -1,10 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { readFileSync } from 'fs'
-import path from 'path'
-import { BLOG_POSTS } from '@/lib/blog/posts'
-import { getArticleMedia, getBlogPosts, getSiteSettings } from '@/lib/sanity/queries'
+import { getBlogPosts, getSiteSettings } from '@/lib/sanity/queries'
 import { urlFor } from '@/lib/sanity/client'
 import { filled } from '@/lib/siteContent'
 import { metadataForPath } from '@/lib/pageMetadata'
@@ -21,18 +18,6 @@ type BlogCard = {
   imageAlt?: string
 }
 
-function fileHero(htmlFile: string) {
-  try {
-    const html = readFileSync(path.join(process.cwd(), 'public/blog', htmlFile), 'utf8')
-    const tag = html.match(/<img\b[^>]*>/i)?.[0]
-    const src = tag?.match(/\ssrc="([^"]+)"/i)?.[1]
-    const alt = tag?.match(/\salt="([^"]*)"/i)?.[1]
-    return src ? { imageUrl: src, imageAlt: alt } : {}
-  } catch {
-    return {}
-  }
-}
-
 function listingImage(thumbnail?: SanityImage, hero?: SanityImage) {
   const image = thumbnail?.asset ? thumbnail : hero
   if (!image?.asset) return {}
@@ -43,21 +28,6 @@ function listingImage(thumbnail?: SanityImage, hero?: SanityImage) {
 }
 
 async function toBlogCards(): Promise<BlogCard[]> {
-  const media = await getArticleMedia().catch(() => [])
-  const mediaBySlug = new Map(media.map((item) => [item.slug, item]))
-  const staticCards: BlogCard[] = BLOG_POSTS.map((p) => {
-    const images = mediaBySlug.get(p.slug)
-    const chosen = listingImage(images?.thumbnail, images?.image)
-    return {
-      slug: p.slug,
-      title: p.title,
-      description: p.description,
-      category: p.category,
-      readTime: p.readTime,
-      date: p.date,
-      ...(chosen.imageUrl ? chosen : fileHero(p.htmlFile)),
-    }
-  })
   try {
     const sanityPosts = await getBlogPosts()
     const sanityCards: BlogCard[] = sanityPosts.map((p) => ({
@@ -71,10 +41,9 @@ async function toBlogCards(): Promise<BlogCard[]> {
         : '',
       ...listingImage(p.thumbnail, p.featuredImage),
     }))
-    const sanitySlugs = new Set(sanityCards.map((card) => card.slug))
-    return [...sanityCards, ...staticCards.filter((card) => !sanitySlugs.has(card.slug))]
+    return sanityCards
   } catch {
-    return staticCards
+    return []
   }
 }
 

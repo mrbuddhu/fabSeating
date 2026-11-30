@@ -187,19 +187,6 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   )
 }
 
-export async function getArticleMedia(): Promise<{ slug: string; image?: import('@/types').SanityImage; thumbnail?: import('@/types').SanityImage }[]> {
-  if (!isSanityConfigured()) return []
-  return client.fetch(
-    `*[_type == "articleMedia" && !(_id in path("drafts.**"))]{
-      slug,
-      image,
-      thumbnail
-    }`,
-    {},
-    { next: { tags: ['sanity', 'sanity:articleMedia'] } } as any,
-  )
-}
-
 export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
   if (!isSanityConfigured()) return null
   const post = await client.fetch(
