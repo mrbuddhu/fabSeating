@@ -57,32 +57,6 @@ async function sendWithResend(data: z.infer<typeof enquirySchema>, to: string) {
   return true
 }
 
-async function sendWithFormSubmit(data: z.infer<typeof enquirySchema>, to: string) {
-  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Origin: 'https://www.fabseating.com',
-      Referer: 'https://www.fabseating.com/contact',
-    },
-    body: JSON.stringify({
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      message: enquiryText(data),
-      _subject: `New enquiry from ${data.name}`,
-      _replyto: data.email,
-      _captcha: 'false',
-      _template: 'box',
-    }),
-  })
-  const payload = (await response.json().catch(() => null)) as { success?: boolean | string; message?: string } | null
-  const ok = payload?.success === true || payload?.success === 'true'
-  if (!ok) console.error('Enquiry delivery failed:', payload?.message || response.status)
-  return ok
-}
-
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
@@ -90,11 +64,17 @@ export async function POST(request: NextRequest) {
     if (data.company?.trim()) return NextResponse.json({ success: true })
 
     const to = await enquiryInbox()
-    const sent = (await sendWithResend(data, to)) || (await sendWithFormSubmit(data, to))
-    if (!sent) {
-      return NextResponse.json({ error: 'Failed to send enquiry' }, { status: 502 })
-    }
-    return NextResponse.json({ success: true })
+    if (await sendWithResend(data, to)) return NextResponse.json({ success: true })
+
+    // Without Resend, the visitor's browser sends the enquiry through FormSubmit.
+    // FormSubmit refuses requests from Vercel's servers (403), but accepts them from a browser.
+    return NextResponse.json({
+      fallback: {
+        to,
+        subject: `New enquiry from ${data.name}`,
+        message: enquiryText(data),
+      },
+    })
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: 'Invalid input' }, { status: 400 })
