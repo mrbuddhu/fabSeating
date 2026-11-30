@@ -6,8 +6,12 @@
  * Usage:
  *   node scripts/migrate-original-blog-posts.cjs            # dry run: prints what it would create
  *   node scripts/migrate-original-blog-posts.cjs --commit   # creates the posts in Sanity
+ *   node scripts/migrate-original-blog-posts.cjs --ndjson posts.ndjson
+ *     # writes the posts to a file instead, for:
+ *     # cd sanity/fabseating-website && npx sanity dataset import ../../posts.ndjson production --missing
  *
  * Needs SANITY_API_WRITE_TOKEN (Editor role) in .env.local for --commit.
+ * --ndjson needs no token; the import uses your Sanity CLI login.
  * Safe to re-run: a post whose slug already exists in Sanity is skipped, so
  * edits made in the Studio are never overwritten. The words are copied as they
  * are; the hero images already uploaded under Article Images are reused.
@@ -28,6 +32,9 @@ if (fs.existsSync(envFile)) {
 }
 
 const COMMIT = process.argv.includes('--commit')
+const ndjsonIndex = process.argv.indexOf('--ndjson')
+const NDJSON = ndjsonIndex > -1 ? process.argv[ndjsonIndex + 1] : null
+const ndjsonLines = []
 const token = process.env.SANITY_API_WRITE_TOKEN
 if (COMMIT && !token) {
   console.error('SANITY_API_WRITE_TOKEN is missing from .env.local. Nothing was written.')
@@ -188,6 +195,11 @@ async function main() {
       console.log(`skip    ${summary} (already in Sanity)`)
       continue
     }
+    if (NDJSON) {
+      ndjsonLines.push(JSON.stringify(doc))
+      console.log(`queued  ${summary}`)
+      continue
+    }
     if (!COMMIT) {
       console.log(`would create ${summary}, ${words} bytes`)
       if (process.argv.includes('--print')) console.log(JSON.stringify(doc, null, 2))
@@ -196,7 +208,10 @@ async function main() {
     await client.createIfNotExists(doc)
     console.log(`created ${summary}`)
   }
-  if (!COMMIT) console.log('\nDry run only. Add --commit to create the posts.')
+  if (NDJSON) {
+    fs.writeFileSync(NDJSON, ndjsonLines.join('\n') + '\n')
+    console.log(`\nWrote ${ndjsonLines.length} posts to ${NDJSON}`)
+  } else if (!COMMIT) console.log('\nDry run only. Add --commit to create the posts.')
 }
 
 main().catch((error) => {

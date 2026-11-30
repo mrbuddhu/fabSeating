@@ -16,6 +16,31 @@ interface EnquiryFormProps {
   buttonLabel?: string
 }
 
+// Used when the site has no Resend key. FormSubmit only accepts browser requests,
+// and the inbox must click FormSubmit's one-time activation email before enquiries arrive.
+async function sendWithFormSubmit(
+  fallback: { to: string; subject: string; message: string },
+  formData: { name: string; email: string; phone: string },
+  signal: AbortSignal,
+) {
+  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(fallback.to)}`, {
+    method: 'POST',
+    signal,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: fallback.message,
+      _subject: fallback.subject,
+      _captcha: 'false',
+      _template: 'box',
+    }),
+  })
+  const payload = (await response.json().catch(() => null)) as { success?: boolean | string } | null
+  return payload?.success === true || payload?.success === 'true'
+}
+
 export function EnquiryForm({
   productId,
   projectId,
@@ -60,7 +85,10 @@ export function EnquiryForm({
         }),
       })
 
-      if (response.ok) {
+      const result = response.ok ? await response.json().catch(() => null) : null
+      const sent = result?.success === true || (result?.fallback ? await sendWithFormSubmit(result.fallback, formData, controller.signal) : false)
+
+      if (sent) {
         setSubmitStatus('success')
         setFormData({ name: '', email: '', phone: '', message: '', company: '' })
         trackConversion('enquiry_submitted', { productId, projectId, originPage })
