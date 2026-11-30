@@ -66,11 +66,11 @@ export function ExperienceStrip({ imageSrc = '/images/experience-showroom.jpg', 
           className="object-cover object-center"
         />
       </div>
-      <ul className="grid grid-cols-2 gap-4 px-4 py-5 text-[#1a2c2d] md:grid-cols-4 md:gap-6 md:px-8 md:py-6">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-4 px-4 py-5 text-[#1a2c2d] md:grid-cols-4 md:gap-6 md:px-8 md:py-6">
         {shown.map((title, index) => (
-          <li key={title} className="flex items-center gap-3">
-            <span className="shrink-0 text-[#1a2c2d]">{items[index]?.icon || items[0].icon}</span>
-            <span className="font-serif text-sm font-semibold leading-snug md:text-base">{title}</span>
+          <li key={title} className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <span className="shrink-0 text-[#1a2c2d] [&>svg]:h-7 [&>svg]:w-7 sm:[&>svg]:h-9 sm:[&>svg]:w-9">{items[index]?.icon || items[0].icon}</span>
+            <span className="min-w-0 break-words font-serif text-[0.8rem] font-semibold leading-snug sm:text-sm md:text-base">{title}</span>
           </li>
         ))}
       </ul>

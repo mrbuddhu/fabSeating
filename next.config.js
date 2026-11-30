@@ -15,6 +15,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/catalog', destination: '/catalogues', permanent: true },
+      // The case study's address was renamed to a clean one; old links keep working.
+      { source: '/case-studies/JewelleryShowroom', destination: '/case-studies/jewellery-showroom', permanent: true },
     ]
   },
   // PWA support
