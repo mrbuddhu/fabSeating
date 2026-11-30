@@ -95,4 +95,8 @@ export const structure: StructureResolver = (S) =>
         .title('Case studies')
         .id('case-studies')
         .child(S.documentTypeList('caseStudy').title('Case studies')),
+      S.listItem()
+        .title('Solutions pages')
+        .id('solutions')
+        .child(S.documentTypeList('solutionPage').title('Residential, Office and Hospitality')),
     ])

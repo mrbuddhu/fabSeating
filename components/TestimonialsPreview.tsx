@@ -8,9 +8,11 @@ import type { Testimonial } from '@/types'
 interface TestimonialsPreviewProps {
   testimonials?: Testimonial[]
   showGoogleReviews?: boolean
+  title?: string
+  subtitle?: string
 }
 
-export function TestimonialsPreview({ testimonials = [], showGoogleReviews = false }: TestimonialsPreviewProps) {
+export function TestimonialsPreview({ testimonials = [], showGoogleReviews = false, title, subtitle }: TestimonialsPreviewProps) {
   const hasTestimonials = testimonials.length > 0
   const showSection = hasTestimonials || showGoogleReviews
 
@@ -19,9 +21,9 @@ export function TestimonialsPreview({ testimonials = [], showGoogleReviews = fal
   return (
     <Section>
       <div className="mb-12 text-center">
-        <h2 className="font-serif text-4xl md:text-6xl font-bold mb-4 text-primary-950 tracking-tight">What Our Clients Say</h2>
+        <h2 className="font-serif text-4xl md:text-6xl font-bold mb-4 text-primary-950 tracking-tight">{title?.trim() || 'What Our Clients Say'}</h2>
         <p className="text-primary-700 max-w-2xl mx-auto text-lg md:text-xl">
-          Trusted by homeowners and designers worldwide
+          {subtitle?.trim() || 'Trusted by homeowners and designers worldwide'}
         </p>
       </div>
 

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { z } from 'zod'
 import { CONTACT } from '@/lib/siteContent'
+import { getSiteSettings } from '@/lib/sanity/queries'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,13 +39,13 @@ ${data.message}
   `.trim()
 }
 
-async function sendWithResend(data: z.infer<typeof enquirySchema>) {
+async function sendWithResend(data: z.infer<typeof enquirySchema>, to: string) {
   const resend = getResend()
   if (!resend) return false
   const from = process.env.ENQUIRY_FROM_EMAIL || 'Fab Seating <noreply@fabseating.com>'
   const { error } = await resend.emails.send({
     from,
-    to: CONTACT.email,
+    to,
     subject: `New enquiry from ${data.name}`,
     text: enquiryText(data),
     replyTo: data.email,
@@ -56,8 +57,8 @@ async function sendWithResend(data: z.infer<typeof enquirySchema>) {
   return true
 }
 
-async function sendWithFormSubmit(data: z.infer<typeof enquirySchema>) {
-  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONTACT.email)}`, {
+async function sendWithFormSubmit(data: z.infer<typeof enquirySchema>, to: string) {
+  const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -88,7 +89,8 @@ export async function POST(request: NextRequest) {
     const data = enquirySchema.parse(body)
     if (data.company?.trim()) return NextResponse.json({ success: true })
 
-    const sent = (await sendWithResend(data)) || (await sendWithFormSubmit(data))
+    const to = await enquiryInbox()
+    const sent = (await sendWithResend(data, to)) || (await sendWithFormSubmit(data, to))
     if (!sent) {
       return NextResponse.json({ error: 'Failed to send enquiry' }, { status: 502 })
     }
@@ -100,4 +102,16 @@ export async function POST(request: NextRequest) {
     console.error('Enquiry error:', error instanceof Error ? error.name : 'unknown')
     return NextResponse.json({ error: 'Failed to send enquiry' }, { status: 500 })
   }
+}
+
+// Enquiries go to the email in Sanity > Site Settings > Phone and address.
+// If that is empty, not an email, or Sanity cannot be reached, they go to info@fabseating.com.
+async function enquiryInbox() {
+  try {
+    const email = (await getSiteSettings()).contact.email?.trim()
+    if (email && z.string().email().safeParse(email).success) return email
+  } catch {
+    // fall through to the built-in address
+  }
+  return CONTACT.email
 }

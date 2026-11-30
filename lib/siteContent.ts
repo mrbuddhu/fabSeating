@@ -43,6 +43,13 @@ export const LABELS = {
   notFoundBody: 'The address may have changed. The collections, catalogues, and the Kilpauk showroom are still here.',
   notFoundHome: 'Back to Home',
   notFoundContact: 'Contact the showroom',
+  galleryEmpty: 'Gallery coming soon.',
+  galleryCategoryEmpty: 'No photos in this category yet.',
+  galleryBack: 'Back to Gallery',
+  caseStudyProducts: 'Products Used',
+  caseStudyGallery: 'Project Gallery',
+  caseStudyVideo: 'Watch the project walkthrough',
+  caseStudyBack: 'Back to all case studies',
 }
 
 export type SiteLabels = typeof LABELS

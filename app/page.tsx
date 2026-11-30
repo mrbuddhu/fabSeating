@@ -182,7 +182,11 @@ export default async function Home() {
         }}
       />
 
-      <PartnersStrip partners={sections.brandPartners} />
+      <PartnersStrip
+        partners={sections.brandPartners}
+        eyebrow={homeContent?.brandsIntro?.eyebrow}
+        description={homeContent?.brandsIntro?.description}
+      />
 
       {/* 2. Quote Section - Social Proof */}
       <section className="relative py-8 md:py-10 grainy-gradient text-white overflow-hidden">
@@ -451,6 +455,8 @@ export default async function Home() {
             <TestimonialsPreview 
               testimonials={data.testimonials} 
               showGoogleReviews={!!process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID}
+              title={homeContent?.testimonialsIntro?.title}
+              subtitle={homeContent?.testimonialsIntro?.subtitle}
             />
           </section>
         </AnimatedSection>

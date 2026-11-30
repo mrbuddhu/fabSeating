@@ -236,6 +236,11 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
       summaryBullets,
       ctaHeading,
       ctaDescription,
+      ctaEyebrow,
+      ctaButtonLabel,
+      ctaButtonLink,
+      authorTitle,
+      authorBio,
       readTime,
       category
     }`,
@@ -335,29 +340,10 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     pageSeo: doc?.pageSeo || [],
     cataloguesPage: doc?.cataloguesPage ?? null,
     journalPage: doc?.journalPage ?? null,
-    labels: {
-      menuHome: filled(doc?.labels?.menuHome, LABELS.menuHome),
-      menuExplore: filled(doc?.labels?.menuExplore, LABELS.menuExplore),
-      menuGallery: filled(doc?.labels?.menuGallery, LABELS.menuGallery),
-      menuCatalogues: filled(doc?.labels?.menuCatalogues, LABELS.menuCatalogues),
-      menuContact: filled(doc?.labels?.menuContact, LABELS.menuContact),
-      footerCompany: filled(doc?.labels?.footerCompany, LABELS.footerCompany),
-      footerProducts: filled(doc?.labels?.footerProducts, LABELS.footerProducts),
-      footerSupport: filled(doc?.labels?.footerSupport, LABELS.footerSupport),
-      footerBlog: filled(doc?.labels?.footerBlog, LABELS.footerBlog),
-      footerLegals: filled(doc?.labels?.footerLegals, LABELS.footerLegals),
-      footerPolicies: filled(doc?.labels?.footerPolicies, LABELS.footerPolicies),
-      footerMaps: filled(doc?.labels?.footerMaps, LABELS.footerMaps),
-      whatsappButton: filled(doc?.labels?.whatsappButton, LABELS.whatsappButton),
-      stickyWhatsApp: filled(doc?.labels?.stickyWhatsApp, LABELS.stickyWhatsApp),
-      callButton: filled(doc?.labels?.callButton, LABELS.callButton),
-      galleryAll: filled(doc?.labels?.galleryAll, LABELS.galleryAll),
-      notFoundEyebrow: filled(doc?.labels?.notFoundEyebrow, LABELS.notFoundEyebrow),
-      notFoundTitle: filled(doc?.labels?.notFoundTitle, LABELS.notFoundTitle),
-      notFoundBody: filled(doc?.labels?.notFoundBody, LABELS.notFoundBody),
-      notFoundHome: filled(doc?.labels?.notFoundHome, LABELS.notFoundHome),
-      notFoundContact: filled(doc?.labels?.notFoundContact, LABELS.notFoundContact),
-    },
+    // Every label falls back to the built-in words when its Sanity field is empty.
+    labels: Object.fromEntries(
+      (Object.keys(LABELS) as (keyof SiteLabels)[]).map((key) => [key, filled(doc?.labels?.[key], LABELS[key])]),
+    ) as SiteLabels,
     siteName: filled(doc?.siteTitle, 'Fab Seating'),
   }
 }
@@ -410,6 +396,8 @@ export async function getHomePageContent() {
       industriesIntro { title, description },
       faqIntro { eyebrow, title },
       teamIntro { eyebrow, title },
+      brandsIntro { eyebrow, description },
+      testimonialsIntro { title, subtitle },
       hero, quote, about, legacy, bespoke, showroomCta,
       experience { image, items[]{ title } },
       googleReviews { heading, summary, items[]{ text, date } },
@@ -646,6 +634,8 @@ export type CategoryLandingDoc = {
     title?: string
     description?: string
     address?: string
+    directionsLabel?: string
+    whatsappLabel?: string
     image?: { url?: string; alt?: string }
   }
   closing?: { title?: string; description?: string; whatsappLabel?: string; exploreLabel?: string }

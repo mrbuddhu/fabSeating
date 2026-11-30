@@ -90,7 +90,7 @@ export function GalleryGrid({ photos, filters }: { photos: GalleryPhoto[]; filte
           ))}
         </div>
       ) : (
-        <p className="py-12 text-center text-primary-700">No photos in this category yet.</p>
+        <p className="py-12 text-center text-primary-700">{labels.galleryCategoryEmpty}</p>
       )}
 
       {open ? (

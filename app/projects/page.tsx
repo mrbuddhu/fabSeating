@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import { PageHero } from '@/components/PageHero'
 import { Section } from '@/components/Section'
-import { getMainGalleryImages, getGalleryProducts, getGalleryPage } from '@/lib/sanity/queries'
+import { getMainGalleryImages, getGalleryProducts, getGalleryPage, getSiteSettings } from '@/lib/sanity/queries'
 import { metadataForPath } from '@/lib/pageMetadata'
 import { GalleryGrid, type GalleryFilterOption } from '@/components/GalleryGrid'
 import { getSiteSections } from '@/lib/siteSections'
@@ -30,11 +30,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function GalleryPage() {
-  const [gallery, images, products, sections] = await Promise.all([
+  const [gallery, images, products, sections, settings] = await Promise.all([
     getGalleryPage(),
     getMainGalleryImages(),
     getGalleryProducts(),
     getSiteSections(),
+    getSiteSettings(),
   ])
   const filters: GalleryFilterOption[] = GALLERY_FILTERS.flatMap((slug) => {
     const category = sections.categories.find((item) => item.slug === slug)
@@ -104,7 +105,7 @@ export default async function GalleryPage() {
         {photos.length > 0 ? (
           <GalleryGrid photos={photos} filters={filters} />
         ) : (
-          <div className="text-center py-12"><p className="text-xl text-primary-600">Gallery coming soon.</p></div>
+          <div className="text-center py-12"><p className="text-xl text-primary-600">{settings.labels.galleryEmpty}</p></div>
         )}
       </Section>
     </>

@@ -124,6 +124,11 @@ export interface BlogPost {
   summaryBullets?: string[]
   ctaHeading?: string
   ctaDescription?: string
+  ctaEyebrow?: string
+  ctaButtonLabel?: string
+  ctaButtonLink?: string
+  authorTitle?: string
+  authorBio?: string
   readTime?: string
   category?: string
 }

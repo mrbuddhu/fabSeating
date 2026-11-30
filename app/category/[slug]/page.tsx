@@ -57,6 +57,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     seo: model.seo,
     title: model.seoTitle,
     description: model.seoDescription,
+    imageSrc: model.hero.image?.src,
     path: `/category/${category.slug}`,
   })
 }

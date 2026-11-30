@@ -163,6 +163,17 @@ export default {
       of: [{ type: 'string' }],
     },
     {
+      name: 'brandsIntro',
+      title: 'Heading',
+      group: 'brands',
+      type: 'object',
+      description: 'The small line and the sentence above the logos.',
+      fields: [
+        { name: 'eyebrow', title: 'Small line', type: 'string', description: 'Leave empty to keep “Trusted by brands”.' },
+        { name: 'description', title: 'Sentence', type: 'text', rows: 3, description: 'Leave empty to keep the current sentence about trusted brands.' },
+      ],
+    },
+    {
       name: 'brandPartners',
       title: 'Logos',
       group: 'brands',
@@ -197,6 +208,17 @@ export default {
       description: 'The list under the heading. Leave empty to keep the current list.',
       type: 'array',
       of: [{ type: 'string' }],
+    },
+    {
+      name: 'testimonialsIntro',
+      title: 'Client words heading',
+      group: 'reviews',
+      type: 'object',
+      description: 'Shown above client testimonials, when there are any.',
+      fields: [
+        { name: 'title', title: 'Heading', type: 'string', description: 'Leave empty to keep “What Our Clients Say”.' },
+        { name: 'subtitle', title: 'Line under the heading', type: 'string', description: 'Leave empty to keep “Trusted by homeowners and designers”.' },
+      ],
     },
     {
       name: 'teamIntro',
